@@ -312,6 +312,16 @@
                             <span id="combo-tier" class="font-semibold text-cyan-400">Oddiy</span>
                         </div>
                     </div>
+
+                    <!-- Markaziy Klik Tugmasi (Core) -->
+                    <div class="my-4 sm:my-6 flex items-center justify-center">
+                        <button id="click-core" type="button" aria-label="Energiya yig'ish tugmasi"
+                            class="core-button w-44 h-44 sm:w-56 sm:h-56 rounded-full flex flex-col items-center justify-center select-none focus:outline-none">
+                            <span class="text-5xl sm:text-6xl drop-shadow-[0_0_15px_rgba(255,255,255,0.6)] pointer-events-none">⚡</span>
+                            <span class="font-display font-bold text-xs sm:text-sm tracking-widest text-white/90 mt-2 pointer-events-none">BOSING</span>
+                        </button>
+                    </div>
+
                     <!-- Qisqa statistika -->
                     <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-6 pt-5 border-t border-slate-700/50 text-center">
                         <div>
@@ -500,6 +510,72 @@
                 power: 500,
                 powerType: 'add'
             },
+            {
+                id: 'supernova_tap',
+                type: 'click',
+                name: 'Supernova zarbasi',
+                icon: '💥',
+                desc: 'Har bir bosishga +2,500 energiya',
+                baseCost: 180000,
+                costMultiplier: 1.72,
+                power: 2500,
+                powerType: 'add'
+            },
+            {
+                id: 'hyper_mult',
+                type: 'click',
+                name: 'Giper-multiplikator (x3)',
+                icon: '🔮',
+                desc: 'Jami klik kuchini 3 barobar oshiradi!',
+                baseCost: 750000,
+                costMultiplier: 4.0,
+                power: 3,
+                powerType: 'mult'
+            },
+            {
+                id: 'black_hole_tap',
+                type: 'click',
+                name: 'Qora tuynuk kuchi',
+                icon: '🕳️',
+                desc: 'Har bir bosishga +15,000 energiya',
+                baseCost: 2500000,
+                costMultiplier: 1.75,
+                power: 15000,
+                powerType: 'add'
+            },
+            {
+                id: 'multiverse_tap',
+                type: 'click',
+                name: 'Multiversum zarbasi',
+                icon: '🌀',
+                desc: 'Har bir bosishga +100,000 energiya',
+                baseCost: 18000000,
+                costMultiplier: 1.78,
+                power: 100000,
+                powerType: 'add'
+            },
+            {
+                id: 'omega_mult',
+                type: 'click',
+                name: 'Omega multiplikator (x5)',
+                icon: '👑',
+                desc: 'Jami klik kuchini 5 barobar oshiradi!',
+                baseCost: 120000000,
+                costMultiplier: 5.0,
+                power: 5,
+                powerType: 'mult'
+            },
+            {
+                id: 'god_finger',
+                type: 'click',
+                name: 'Koinot barmog\'i',
+                icon: '⚡',
+                desc: 'Har bir bosishga +1M energiya',
+                baseCost: 650000000,
+                costMultiplier: 1.85,
+                power: 1000000,
+                powerType: 'add'
+            },
 
             // --- AVTOMATIK YIG'UVCHILAR (CPS) ---
             {
@@ -562,6 +638,66 @@
                 costMultiplier: 1.7,
                 cps: 3200
             },
+            {
+                id: 'neural_network',
+                type: 'auto',
+                name: 'Neyron tarmoq',
+                icon: '🧠',
+                desc: 'Sekundiga +18,000 energiya yig\'adi',
+                baseCost: 1400000,
+                costMultiplier: 1.72,
+                cps: 18000
+            },
+            {
+                id: 'galactic_station',
+                type: 'auto',
+                name: 'Galaktik stansiya',
+                icon: '🛰️',
+                desc: 'Sekundiga +95,000 energiya yig\'adi',
+                baseCost: 8500000,
+                costMultiplier: 1.75,
+                cps: 95000
+            },
+            {
+                id: 'quantum_reactor',
+                type: 'auto',
+                name: 'Kvant reaktor',
+                icon: '🧬',
+                desc: 'Sekundiga +550,000 energiya yig\'adi',
+                baseCost: 52000000,
+                costMultiplier: 1.78,
+                cps: 550000
+            },
+            {
+                id: 'bh_generator',
+                type: 'auto',
+                name: 'Qora tuynuk generatori',
+                icon: '🌌',
+                desc: 'Sekundiga +3.2M energiya yig\'adi',
+                baseCost: 340000000,
+                costMultiplier: 1.8,
+                cps: 3200000
+            },
+            {
+                id: 'multiverse_engine',
+                type: 'auto',
+                name: 'Multiversum dvigateli',
+                icon: '🚀',
+                desc: 'Sekundiga +25M energiya yig\'adi',
+                baseCost: 2500000000,
+                costMultiplier: 1.85,
+                cps: 25000000
+            },
+            {
+                id: 'universe_architect',
+                type: 'auto',
+                name: 'Koinot arxitektori',
+                icon: '🏛️',
+                desc: 'Sekundiga +250M energiya yig\'adi',
+                baseCost: 25000000000,
+                costMultiplier: 1.9,
+                cps: 250000000
+            },
 
             // --- MAXSUS KOMBO KUCHAYTIRGICHLAR ---
             {
@@ -603,6 +739,56 @@
                 baseCost: 25000,
                 costMultiplier: 3.0,
                 holdBonus: 0.5
+            },
+            {
+                id: 'plasma_accel',
+                type: 'special',
+                name: 'Plazma tezlatgich',
+                icon: '⚡',
+                desc: 'Har bir klik komboni +15 ga sakratadi',
+                baseCost: 95000,
+                costMultiplier: 3.1,
+                comboGain: 15
+            },
+            {
+                id: 'quantum_stabilizer',
+                type: 'special',
+                name: 'Kvant stabilizator',
+                icon: '🛡️',
+                desc: 'Kombo pasayishini juda sekinlashtiradi (+100%)',
+                baseCost: 350000,
+                costMultiplier: 3.2,
+                holdBonus: 1.0
+            },
+            {
+                id: 'super_combo_reactor',
+                type: 'special',
+                name: 'Super-kombo reaktor',
+                icon: '☢️',
+                desc: 'Har bir klik komboni +40 ga sakratadi',
+                baseCost: 1800000,
+                costMultiplier: 3.5,
+                comboGain: 40
+            },
+            {
+                id: 'time_lock',
+                type: 'special',
+                name: 'Vaqt qulfi',
+                icon: '⏳',
+                desc: 'Komboni deyarli o\'chmaydigan qiladi (+250%)',
+                baseCost: 9500000,
+                costMultiplier: 3.8,
+                holdBonus: 2.5
+            },
+            {
+                id: 'eternal_combo',
+                type: 'special',
+                name: 'Abadiy kombo',
+                icon: '♾️',
+                desc: 'Har bir klik komboni +100 ga sakratadi!',
+                baseCost: 50000000,
+                costMultiplier: 4.0,
+                comboGain: 100
             }
         ];
 
@@ -709,6 +895,66 @@
         let comboMeter = 0; // 0 dan 1000 gacha
         let comboMultiplier = 1; // 1 dan 1000 gacha
         let lastClickTime = 0;
+
+        /* =========================================================
+           2. OVOZ, ZARRACHA VA BILDIRISHNOMA EFFEKTLARI
+           ========================================================= */
+        let audioCtx = null;
+
+        function playClickSound() {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                const baseFreq = 280 + Math.min(600, comboMultiplier * 0.6);
+                osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.4, audioCtx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (err) {}
+        }
+
+        function spawnFloatingText(x, y, text, isCombo = false) {
+            const el = document.createElement('div');
+            el.className = `floating-number ${isCombo ? 'text-amber-300 text-lg sm:text-xl' : 'text-cyan-300 text-base sm:text-lg'}`;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.textContent = text;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        }
+
+        function spawnParticles(x, y, count = 8) {
+            const colors = ['#38bdf8', '#818cf8', '#f59e0b', '#ec4899', '#22d3ee'];
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = 4 + Math.random() * 6;
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 40 + Math.random() * 75;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${x}px`;
+                p.style.top = `${y}px`;
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 650);
+            }
+        }
+
         function showToast(title, subtitle, icon = '✨') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -778,6 +1024,42 @@
         }
 
         function getItemCost(item) {
+            const count = getItemCount(item.id);
+            return Math.floor(item.baseCost * Math.pow(item.costMultiplier, count));
+        }
+
+        function getClickPower() {
+            let add = 1;
+            let mult = 1;
+            SHOP_ITEMS.forEach(item => {
+                if (item.type === 'click') {
+                    const count = getItemCount(item.id);
+                    if (item.powerType === 'add') add += count * item.power;
+                    if (item.powerType === 'mult') mult *= Math.pow(item.power, count);
+                }
+            });
+            return add * mult;
+        }
+
+        function getCPS() {
+            let total = 0;
+            SHOP_ITEMS.forEach(item => {
+                if (item.type === 'auto') {
+                    total += getItemCount(item.id) * item.cps;
+                }
+            });
+            return total;
+        }
+
+        function buyItem(itemId) {
+            const item = SHOP_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+            const cost = getItemCost(item);
+            if (state.score < cost) return;
+
+            state.score -= cost;
+            state.items[item.id] = getItemCount(item.id) + 1;
+
             showToast('Xarid muvaffaqiyatli!', `${item.name} sotib olindi`, item.icon);
             renderShop();
             updateUI();
@@ -846,6 +1128,11 @@
                 state.maxCombo = comboMultiplier;
             }
         }
+
+        function updateUI() {
+            document.getElementById('score-display').textContent = formatNumber(state.score);
+            document.getElementById('cpc-display').textContent = `+${formatNumber(getClickPower() * comboMultiplier)}`;
+            document.getElementById('cps-display').textContent = `${formatNumber(getCPS())} /s`;
             document.getElementById('stat-clicks').textContent = formatNumber(state.totalClicks);
             document.getElementById('stat-total').textContent = formatNumber(state.totalEarned);
             document.getElementById('stat-max-combo').textContent = `x${state.maxCombo}`;
@@ -890,6 +1177,16 @@
                 tierEl.textContent = 'Oddiy';
                 tierEl.className = 'font-semibold text-slate-400';
             }
+
+            // Do'kondagi tugmalar holatini yangilash
+            document.querySelectorAll('#shop-list .shop-item').forEach(btn => {
+                const id = btn.getAttribute('data-id');
+                const item = SHOP_ITEMS.find(i => i.id === id);
+                if (!item) return;
+                const canAfford = state.score >= getItemCost(item);
+                btn.disabled = !canAfford;
+                btn.classList.toggle('affordable', canAfford);
+                btn.classList.toggle('locked', !canAfford);
             });
         }
 
@@ -1062,13 +1359,6 @@
             renderAchievements();
         });
 
-        tabAutoBtn.addEventListener('click', () => {
-            activeTab = 'auto';
-            tabAutoBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow';
-            tabClickBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white';
-            renderShop();
-        });
-
         // Ovozni yoqish / o'chirish
         function updateSoundButton() {
             document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
@@ -1092,6 +1382,10 @@
         });
         document.getElementById('confirm-reset-btn').addEventListener('click', () => {
             resetGame();
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+
         // Har 100ms da avtomatik daromad, vaqt va kombo pasayishi
         setInterval(() => {
             const cps = getCPS();
