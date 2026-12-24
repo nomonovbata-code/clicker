@@ -190,6 +190,41 @@
         .toast-enter {
             animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        /* Yuqori kombo ekran titrashi (Screen Shake) */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-3px, 2px); }
+            50% { transform: translate(3px, -2px); }
+            75% { transform: translate(-2px, -3px); }
+        }
+        .shake-light {
+            animation: screenShake 0.12s ease-in-out;
+        }
+        @keyframes screenShakeHeavy {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-5px, 4px) rotate(-0.4deg); }
+            40% { transform: translate(5px, -4px) rotate(0.4deg); }
+            60% { transform: translate(-4px, -3px) rotate(-0.3deg); }
+            80% { transform: translate(4px, 3px) rotate(0.3deg); }
+        }
+        .shake-heavy {
+            animation: screenShakeHeavy 0.15s ease-in-out;
+        }
+        .core-fire {
+            box-shadow:
+                0 0 55px rgba(249, 115, 22, 0.8),
+                0 0 110px rgba(239, 68, 68, 0.6),
+                inset 0 0 35px rgba(254, 240, 138, 0.7) !important;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #f97316 50%, #991b1b 100%) !important;
+        }
+        .core-god {
+            box-shadow:
+                0 0 70px rgba(236, 72, 153, 0.9),
+                0 0 140px rgba(168, 85, 247, 0.75),
+                inset 0 0 40px rgba(255, 255, 255, 0.85) !important;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #f472b6 35%, #9333ea 70%, #3b0764 100%) !important;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-cyan-500/30">
@@ -263,36 +298,22 @@
                     <div class="w-full max-w-sm mb-8">
                         <div class="flex items-center justify-between text-xs mb-1.5 px-1">
                             <span class="font-semibold text-slate-300 flex items-center gap-1.5">
-                                🔥 Kombinatsiya
+                                🔥 Kombinatsiya (Maks: x1000)
                             </span>
-                            <span id="combo-badge" class="font-display font-bold text-amber-400 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30">
+                            <span id="combo-badge" class="font-display font-bold text-slate-300 px-2.5 py-0.5 rounded-full bg-slate-700/40 border border-slate-600/40">
                                 x1
                             </span>
                         </div>
-                        <div class="w-full h-3 bg-slate-900/90 rounded-full overflow-hidden border border-slate-700/60 p-0.5">
-                            <div id="combo-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-amber-400 transition-all duration-100" style="width: 0%;"></div>
+                        <div class="w-full h-3.5 bg-slate-900/90 rounded-full overflow-hidden border border-slate-700/60 p-0.5 relative">
+                            <div id="combo-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-amber-400 transition-all duration-75" style="width: 0%;"></div>
                         </div>
-                        <p id="combo-hint" class="text-[11px] text-center text-slate-400 mt-1.5">
-                            Tez-tez bosing — bonus multiplikatorni faollashtiring!
-                        </p>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5 px-1">
+                            <span id="combo-hint">Tez-tez bosing — x1000 gacha chiqing!</span>
+                            <span id="combo-tier" class="font-semibold text-cyan-400">Oddiy</span>
+                        </div>
                     </div>
-
-                    <!-- Markaziy katta interaktiv tugma -->
-                    <div class="relative py-4 sm:py-6 flex items-center justify-center">
-                        <button id="click-core" type="button" aria-label="Energiya yig'ish uchun bosing"
-                            class="core-button w-48 h-48 sm:w-60 sm:h-60 rounded-full flex flex-col items-center justify-center text-white focus:outline-none">
-                            <!-- Ichki SVG belgi -->
-                            <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_18px_rgba(255,255,255,0.85)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(255,255,255,0.25)"></polygon>
-                            </svg>
-                            <span class="font-display text-xs sm:text-sm font-bold tracking-[0.2em] text-cyan-100 mt-1 pointer-events-none">
-                                BOSING
-                            </span>
-                        </button>
-                    </div>
-
                     <!-- Qisqa statistika -->
-                    <div class="w-full grid grid-cols-3 gap-2 sm:gap-3 mt-6 pt-5 border-t border-slate-700/50 text-center">
+                    <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-6 pt-5 border-t border-slate-700/50 text-center">
                         <div>
                             <div class="text-[10px] sm:text-xs text-slate-400">Jami bosishlar</div>
                             <div id="stat-clicks" class="font-display font-bold text-sm sm:text-base text-slate-200 mt-0.5">0</div>
@@ -305,20 +326,36 @@
                             <div class="text-[10px] sm:text-xs text-slate-400">Eng yaxshi kombo</div>
                             <div id="stat-max-combo" class="font-display font-bold text-sm sm:text-base text-amber-400 mt-0.5">x1</div>
                         </div>
+                        <div>
+                            <div class="text-[10px] sm:text-xs text-slate-400">O'yin vaqti</div>
+                            <div id="stat-time" class="font-display font-bold text-sm sm:text-base text-cyan-400 mt-0.5">00:00</div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Yutuqlar (Achievements) paneli -->
                 <div class="glass-panel rounded-3xl p-4 sm:p-5">
-                    <div class="flex items-center justify-between mb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h2 class="font-display font-bold text-sm sm:text-base flex items-center gap-2 text-slate-100">
                             🏆 Yutuqlar
                         </h2>
                         <span id="ach-count" class="text-xs font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-0.5 rounded-full">
-                            0 / 6
+                            0 / 120
                         </span>
                     </div>
-                    <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+
+                    <!-- Filtr va qidiruv -->
+                    <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                        <div class="grid grid-cols-3 gap-1 p-1 bg-slate-900/80 rounded-xl border border-slate-700/50 text-[11px] font-semibold">
+                            <button type="button" data-ach-filter="all" class="ach-filter-btn py-1.5 px-2 rounded-lg bg-cyan-600 text-white transition">Barchasi</button>
+                            <button type="button" data-ach-filter="unlocked" class="ach-filter-btn py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition">Olingan</button>
+                            <button type="button" data-ach-filter="locked" class="ach-filter-btn py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition">Olinmagan</button>
+                        </div>
+                        <input id="ach-search" type="text" placeholder="Yutuq qidirish..."
+                            class="flex-1 bg-slate-900/80 border border-slate-700/60 rounded-xl px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70">
+                    </div>
+
+                    <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
                         <!-- JS orqali to'ldiriladi -->
                     </div>
                 </div>
@@ -335,12 +372,15 @@
                 </div>
 
                 <!-- Do'kon bo'limlari (Tabs) -->
-                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-900/80 rounded-2xl border border-slate-700/50 mb-4">
-                    <button id="tab-click" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow">
+                <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-900/80 rounded-2xl border border-slate-700/50 mb-4">
+                    <button id="tab-click" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow">
                         ⚡ Klik kuchi
                     </button>
-                    <button id="tab-auto" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white">
-                        🤖 Avto-yig'uvchilar
+                    <button id="tab-auto" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-400 hover:text-white">
+                        🤖 Avto-CPS
+                    </button>
+                    <button id="tab-special" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-400 hover:text-white">
+                        🔥 Kombo
                     </button>
                 </div>
 
@@ -384,6 +424,7 @@
             totalEarned: 0,
             totalClicks: 0,
             maxCombo: 1,
+            playTimeSeconds: 0,
             soundEnabled: true,
             items: {} // { itemId: count }
         };
@@ -448,6 +489,17 @@
                 power: 2,
                 powerType: 'mult'
             },
+            {
+                id: 'galaxy_tap',
+                type: 'click',
+                name: 'Galaktika zarbasi',
+                icon: '🌠',
+                desc: 'Har bir bosishga +500 energiya',
+                baseCost: 45000,
+                costMultiplier: 1.7,
+                power: 500,
+                powerType: 'add'
+            },
 
             // --- AVTOMATIK YIG'UVCHILAR (CPS) ---
             {
@@ -499,175 +551,164 @@
                 baseCost: 48000,
                 costMultiplier: 1.65,
                 cps: 550
+            },
+            {
+                id: 'star_forge',
+                type: 'auto',
+                name: 'Yulduz o\'chog\'i',
+                icon: '☀️',
+                desc: 'Sekundiga +3,200 energiya yig\'adi',
+                baseCost: 260000,
+                costMultiplier: 1.7,
+                cps: 3200
+            },
+
+            // --- MAXSUS KOMBO KUCHAYTIRGICHLAR ---
+            {
+                id: 'combo_speed',
+                type: 'special',
+                name: 'Turbo tezlanish',
+                icon: '🚀',
+                desc: 'Har bir klik komboni tezroq oshiradi (+1)',
+                baseCost: 250,
+                costMultiplier: 2.2,
+                comboGain: 1
+            },
+            {
+                id: 'combo_hold',
+                type: 'special',
+                name: 'Kombo ushlagich',
+                icon: '🛡️',
+                desc: 'Kombo pasayishini sekinlashtiradi (+20%)',
+                baseCost: 600,
+                costMultiplier: 2.3,
+                holdBonus: 0.2
+            },
+            {
+                id: 'combo_surge',
+                type: 'special',
+                name: 'Hyper-Kombo portlash',
+                icon: '🔥',
+                desc: 'Har bir klik komboni +5 ga sakratadi',
+                baseCost: 8500,
+                costMultiplier: 2.8,
+                comboGain: 5
+            },
+            {
+                id: 'time_freezer',
+                type: 'special',
+                name: 'Vaqt muzlatgich',
+                icon: '❄️',
+                desc: 'Kombo ushlab turish vaqtini ancha uzaytiradi',
+                baseCost: 25000,
+                costMultiplier: 3.0,
+                holdBonus: 0.5
             }
         ];
 
-        // Yutuqlar (Achievements)
-        const ACHIEVEMENTS = [
-            { id: 'first_click', icon: '⚡', title: 'Birinchi qadam', desc: '1 marta bosing', check: s => s.totalClicks >= 1 },
-            { id: 'clicks_100', icon: '🔥', title: 'Tezkor qo\'llar', desc: '100 marta bosing', check: s => s.totalClicks >= 100 },
-            { id: 'earn_1k', icon: '💎', title: 'Mingboshi', desc: '1,000 energiya yig\'ing', check: s => s.totalEarned >= 1000 },
-            { id: 'earn_25k', icon: '👑', title: 'Energiya magnati', desc: '25,000 energiya yig\'ing', check: s => s.totalEarned >= 25000 },
-            { id: 'combo_3', icon: '🚀', title: 'Turbo rejim', desc: 'x3 komboga yeting', check: s => s.maxCombo >= 3 },
-            { id: 'first_bot', icon: '🤖', title: 'Avtomatika', desc: '5 ta avto-yig\'uvchi oling', check: s => getTotalAutoCount(s) >= 5 }
-        ];
+        // 120 ta tizimli Yutuqlar (Achievements) generatori
+        const ACHIEVEMENTS = (() => {
+            const list = [];
+
+            // 1. Jami kliklar bo'yicha (20 ta)
+            const clickMilestones = [1, 5, 10, 25, 50, 100, 200, 350, 500, 750, 1000, 1500, 2500, 4000, 6000, 10000, 15000, 25000, 50000, 100000];
+            clickMilestones.forEach((m, i) => {
+                list.push({
+                    id: `click_${m}`,
+                    icon: i < 5 ? '👆' : i < 12 ? '⚡' : '💥',
+                    title: `Klik ustasi #${i + 1}`,
+                    desc: `${formatNumberShort(m)} marta bosing`,
+                    check: s => s.totalClicks >= m
+                });
+            });
+
+            // 2. Jami to'plangan energiya bo'yicha (25 ta)
+            const earnMilestones = [
+                50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000,
+                1e5, 2.5e5, 5e5, 1e6, 2.5e6, 5e6, 1e7, 5e7, 1e8, 5e8,
+                1e9, 1e10, 1e11, 1e12, 1e13
+            ];
+            earnMilestones.forEach((m, i) => {
+                list.push({
+                    id: `earn_${i + 1}`,
+                    icon: i < 8 ? '💎' : i < 16 ? '💰' : '👑',
+                    title: `Boylik darajasi #${i + 1}`,
+                    desc: `Jami ${formatNumberShort(m)} energiya yig'ing`,
+                    check: s => s.totalEarned >= m
+                });
+            });
+
+            // 3. Kombo darajasi bo'yicha (25 ta — x2 dan x1000 gacha)
+            const comboMilestones = [2, 3, 5, 8, 10, 15, 20, 25, 35, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 700, 750, 800, 900, 950, 1000];
+            comboMilestones.forEach((m, i) => {
+                list.push({
+                    id: `combo_${m}`,
+                    icon: m >= 1000 ? '🌈' : m >= 500 ? '🌋' : m >= 100 ? '🔥' : '🚀',
+                    title: `Kombo x${m}`,
+                    desc: `Bir vaqtda x${m} komboga yeting`,
+                    check: s => s.maxCombo >= m
+                });
+            });
+
+            // 4. Do'kondan xarid qilingan upgrade-lar soni (20 ta)
+            const upgradeMilestones = [1, 2, 5, 8, 10, 15, 20, 25, 30, 40, 50, 65, 80, 100, 125, 150, 200, 250, 300, 500];
+            upgradeMilestones.forEach((m, i) => {
+                list.push({
+                    id: `upg_${m}`,
+                    icon: i < 6 ? '🛒' : i < 14 ? '🧰' : '🏗️',
+                    title: `Savdogar #${i + 1}`,
+                    desc: `Do'kondan jami ${m} ta buyum oling`,
+                    check: s => getTotalItemsCount(s) >= m
+                });
+            });
+
+            // 5. Avtomatik daromad (CPS) bo'yicha (15 ta)
+            const cpsMilestones = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+            cpsMilestones.forEach((m, i) => {
+                list.push({
+                    id: `cps_${m}`,
+                    icon: i < 5 ? '🤖' : i < 10 ? '⚙️' : '🌌',
+                    title: `Avto-Quvvat #${i + 1}`,
+                    desc: `Sekundiga ${formatNumberShort(m)} energiya/s ga yeting`,
+                    check: () => getCPS() >= m
+                });
+            });
+
+            // 6. O'yin vaqti bo'yicha (15 ta)
+            const timeMilestones = [30, 60, 120, 180, 300, 480, 600, 900, 1200, 1800, 2700, 3600, 5400, 7200, 10800];
+            timeMilestones.forEach((sec, i) => {
+                const label = sec < 60 ? `${sec} soniya` : sec < 3600 ? `${Math.round(sec / 60)} daqiqa` : `${(sec / 3600).toFixed(sec % 3600 === 0 ? 0 : 1)} soat`;
+                list.push({
+                    id: `time_${sec}`,
+                    icon: i < 5 ? '⏱️' : i < 10 ? '⌛' : '🕰️',
+                    title: `Sabr-toqat #${i + 1}`,
+                    desc: `O'yinda ${label} o'tkazing`,
+                    check: s => (s.playTimeSeconds || 0) >= sec
+                });
+            });
+
+            return list; // Jami: 20 + 25 + 25 + 20 + 15 + 15 = 120 ta yutuq!
+        })();
+
+        function formatNumberShort(num) {
+            if (num >= 1e18) return (num / 1e18).toFixed(num % 1e18 === 0 ? 0 : 1) + 'Qi';
+            if (num >= 1e15) return (num / 1e15).toFixed(num % 1e15 === 0 ? 0 : 1) + 'Qa';
+            if (num >= 1e12) return (num / 1e12).toFixed(num % 1e12 === 0 ? 0 : 1) + 'T';
+            if (num >= 1e9) return (num / 1e9).toFixed(num % 1e9 === 0 ? 0 : 1) + 'B';
+            if (num >= 1e6) return (num / 1e6).toFixed(num % 1e6 === 0 ? 0 : 1) + 'M';
+            if (num >= 1e3) return (num / 1e3).toFixed(num % 1e3 === 0 ? 0 : 1) + 'K';
+            return String(num);
+        }
 
         let unlockedAchievements = new Set();
         let activeTab = 'click';
+        let achFilter = 'all';
+        let achSearchQuery = '';
 
-        // Kombo tizimi o'zgaruvchilari
-        let comboEnergy = 0; // 0 dan 100 gacha
-        let comboMultiplier = 1;
-
-        /* =========================================================
-           2. WEB AUDIO API — OVOZ EFFEKTLARI
-           ========================================================= */
-        let audioCtx = null;
-
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) {
-                    audioCtx = new AudioContext();
-                }
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playClickSound() {
-            if (!state.soundEnabled) return;
-            try {
-                initAudio();
-                if (!audioCtx) return;
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                
-                // Kombo balandroq bo'lsa ovoz ham biroz balandroq/yorqinroq chiqadi
-                const baseFreq = 320 + (comboMultiplier - 1) * 90 + Math.random() * 40;
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(baseFreq, now);
-                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.6, now + 0.06);
-
-                gain.gain.setValueAtTime(0.12, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 0.09);
-            } catch (e) {}
-        }
-
-        function playBuySound() {
-            if (!state.soundEnabled) return;
-            try {
-                initAudio();
-                if (!audioCtx) return;
-                const now = audioCtx.currentTime;
-                [523.25, 659.25, 783.99].forEach((freq, idx) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.055);
-                    gain.gain.setValueAtTime(0.1, now + idx * 0.055);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.16);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now + idx * 0.055);
-                    osc.stop(now + idx * 0.055 + 0.16);
-                });
-            } catch (e) {}
-        }
-
-        /* =========================================================
-           3. YORDAMCHI HISOB-KITOB FUNKSIYALARI
-           ========================================================= */
-        function formatNumber(num) {
-            if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
-            if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M';
-            if (num >= 1e4) return (num / 1e3).toFixed(1) + 'K';
-            return Math.floor(num).toLocaleString('uz-UZ');
-        }
-
-        function getItemCount(id) {
-            return state.items[id] || 0;
-        }
-
-        function getItemCost(item) {
-            const count = getItemCount(item.id);
-            return Math.floor(item.baseCost * Math.pow(item.costMultiplier, count));
-        }
-
-        function getClickPower() {
-            let base = 1;
-            let mult = 1;
-            SHOP_ITEMS.forEach(item => {
-                if (item.type === 'click') {
-                    const count = getItemCount(item.id);
-                    if (item.powerType === 'add') base += count * item.power;
-                    if (item.powerType === 'mult' && count > 0) mult *= Math.pow(item.power, count);
-                }
-            });
-            return Math.floor(base * mult);
-        }
-
-        function getCPS() {
-            let total = 0;
-            SHOP_ITEMS.forEach(item => {
-                if (item.type === 'auto') {
-                    total += getItemCount(item.id) * item.cps;
-                }
-            });
-            return total;
-        }
-
-        function getTotalAutoCount(s = state) {
-            let total = 0;
-            SHOP_ITEMS.forEach(item => {
-                if (item.type === 'auto') {
-                    total += (s.items[item.id] || 0);
-                }
-            });
-            return total;
-        }
-
-        /* =========================================================
-           4. VIZUAL EFFEKTLAR (+X RAQAMLAR, ZARRACHALAR, TOAST)
-           ========================================================= */
-        function spawnFloatingText(x, y, text, isCombo) {
-            const el = document.createElement('div');
-            el.className = 'floating-number text-xl sm:text-2xl';
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-            el.style.color = isCombo ? '#fbbf24' : '#38bdf8';
-            el.textContent = text;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 900);
-        }
-
-        function spawnParticles(x, y, count = 8) {
-            const colors = ['#38bdf8', '#818cf8', '#c084fc', '#fbbf24', '#34d399'];
-            for (let i = 0; i < count; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                const size = 4 + Math.random() * 6;
-                const angle = Math.random() * Math.PI * 2;
-                const dist = 35 + Math.random() * 55;
-                p.style.width = `${size}px`;
-                p.style.height = `${size}px`;
-                p.style.left = `${x}px`;
-                p.style.top = `${y}px`;
-                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-                p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-                document.body.appendChild(p);
-                setTimeout(() => p.remove(), 650);
-            }
-        }
-
+        // 1000x Kombo tizimi o'zgaruvchilari
+        let comboMeter = 0; // 0 dan 1000 gacha
+        let comboMultiplier = 1; // 1 dan 1000 gacha
+        let lastClickTime = 0;
         function showToast(title, subtitle, icon = '✨') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -689,54 +730,54 @@
         }
 
         /* =========================================================
-           5. ASOSIY O'YIN MEXANIKASI (KLIK, DO'KON, KOMBO)
+           3. YORDAMCHI HISOB-KITOB FUNKSIYALARI
            ========================================================= */
-        function handleCoreClick(e) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const clientX = e.clientX || (e.touches && e.touches[0].clientX) || (rect.left + rect.width / 2);
-            const clientY = e.clientY || (e.touches && e.touches[0].clientY) || (rect.top + rect.height / 2);
-
-            // Komboni oshirish
-            comboEnergy = Math.min(100, comboEnergy + 11);
-            updateComboMultiplier();
-
-            const gain = getClickPower() * comboMultiplier;
-            state.score += gain;
-            state.totalEarned += gain;
-            state.totalClicks += 1;
-
-            // Effektlar
-            playClickSound();
-            spawnFloatingText(clientX, clientY - 10, `+${formatNumber(gain)}`, comboMultiplier > 1);
-            spawnParticles(clientX, clientY, comboMultiplier >= 3 ? 12 : 7);
-
-            // UI yangilash
-            updateUI();
-            checkAchievements();
+        function formatNumber(num) {
+            if (num >= 1e18) return (num / 1e18).toFixed(2) + 'Qi';
+            if (num >= 1e15) return (num / 1e15).toFixed(2) + 'Qa';
+            if (num >= 1e12) return (num / 1e12).toFixed(2) + 'T';
+            if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
+            if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M';
+            if (num >= 1e4) return (num / 1e3).toFixed(1) + 'K';
+            return Math.floor(num).toLocaleString('uz-UZ');
         }
 
-        function updateComboMultiplier() {
-            let newMult = 1;
-            if (comboEnergy >= 85) newMult = 4;
-            else if (comboEnergy >= 55) newMult = 3;
-            else if (comboEnergy >= 25) newMult = 2;
-
-            comboMultiplier = newMult;
-            if (comboMultiplier > state.maxCombo) {
-                state.maxCombo = comboMultiplier;
+        function formatTime(sec) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = Math.floor(sec % 60);
+            if (h > 0) {
+                return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
             }
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
-        function buyItem(itemId) {
-            const item = SHOP_ITEMS.find(i => i.id === itemId);
-            if (!item) return;
-            const cost = getItemCost(item);
-            if (state.score < cost) return;
+        function getItemCount(id) {
+            return state.items[id] || 0;
+        }
 
-            state.score -= cost;
-            state.items[item.id] = getItemCount(item.id) + 1;
+        function getTotalItemsCount(s = state) {
+            return Object.values(s.items || {}).reduce((acc, v) => acc + (v || 0), 0);
+        }
 
-            playBuySound();
+        function getComboGainPerClick() {
+            let bonus = 1;
+            SHOP_ITEMS.forEach(item => {
+                if (item.comboGain) bonus += getItemCount(item.id) * item.comboGain;
+            });
+            return bonus;
+        }
+
+        function getComboHoldFactor() {
+            let hold = 0;
+            SHOP_ITEMS.forEach(item => {
+                if (item.holdBonus) hold += getItemCount(item.id) * item.holdBonus;
+            });
+            // Pasayish tezligini kamaytirish koeffitsienti (minimum 0.15x)
+            return Math.max(0.15, 1 / (1 + hold));
+        }
+
+        function getItemCost(item) {
             showToast('Xarid muvaffaqiyatli!', `${item.name} sotib olindi`, item.icon);
             renderShop();
             updateUI();
@@ -757,48 +798,98 @@
         }
 
         /* =========================================================
-           6. UI CHIZISH (RENDER)
+           5. ASOSIY O'YIN MEXANIKASI (KLIK, DO'KON, KOMBO)
            ========================================================= */
-        function updateUI() {
-            const cpc = getClickPower();
-            const cps = getCPS();
+        function handleCoreClick(e) {
+            const coreBtn = e.currentTarget;
+            const rect = coreBtn.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX) || (rect.left + rect.width / 2);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY) || (rect.top + rect.height / 2);
 
-            document.getElementById('score-display').textContent = formatNumber(state.score);
-            document.getElementById('cpc-display').textContent = `+${formatNumber(cpc * comboMultiplier)}`;
-            document.getElementById('cps-display').textContent = `${formatNumber(cps)} /s`;
+            lastClickTime = Date.now();
 
+            // 1000x Kombo tezlashish mexanikasi: qanchalik tez va ko'p bossangiz, shuncha tez oshadi
+            const stepBonus = getComboGainPerClick();
+            const momentum = comboMultiplier >= 50 ? 2 : comboMultiplier >= 10 ? 1.5 : 1;
+            comboMeter = Math.min(1000, comboMeter + Math.max(1, stepBonus * momentum));
+            updateComboMultiplier();
+
+            const gain = getClickPower() * comboMultiplier;
+            state.score += gain;
+            state.totalEarned += gain;
+            state.totalClicks += 1;
+
+            // Effektlar va ekran titrashi
+            playClickSound();
+            spawnFloatingText(clientX, clientY - 10, `+${formatNumber(gain)}`, comboMultiplier > 1);
+            spawnParticles(clientX, clientY, comboMultiplier >= 250 ? 16 : comboMultiplier >= 50 ? 12 : 7);
+
+            if (comboMultiplier >= 250) {
+                coreBtn.classList.remove('shake-light', 'shake-heavy');
+                void coreBtn.offsetWidth;
+                coreBtn.classList.add('shake-heavy');
+            } else if (comboMultiplier >= 25) {
+                coreBtn.classList.remove('shake-light', 'shake-heavy');
+                void coreBtn.offsetWidth;
+                coreBtn.classList.add('shake-light');
+            }
+
+            // UI yangilash
+            updateUI();
+            checkAchievements();
+        }
+
+        function updateComboMultiplier() {
+            const newMult = Math.min(1000, Math.max(1, Math.floor(comboMeter)));
+            comboMultiplier = newMult;
+            if (comboMultiplier > state.maxCombo) {
+                state.maxCombo = comboMultiplier;
+            }
+        }
             document.getElementById('stat-clicks').textContent = formatNumber(state.totalClicks);
             document.getElementById('stat-total').textContent = formatNumber(state.totalEarned);
             document.getElementById('stat-max-combo').textContent = `x${state.maxCombo}`;
+            document.getElementById('stat-time').textContent = formatTime(state.playTimeSeconds || 0);
 
-            // Kombo paneli
-            document.getElementById('combo-bar').style.width = `${comboEnergy}%`;
+            // 1000x Kombo paneli va vizual effektlar
+            const pct = Math.min(100, (comboMeter / 1000) * 100);
+            const comboBar = document.getElementById('combo-bar');
+            comboBar.style.width = `${pct}%`;
+
             const badge = document.getElementById('combo-badge');
+            const tierEl = document.getElementById('combo-tier');
+            const coreBtn = document.getElementById('click-core');
             badge.textContent = `x${comboMultiplier}`;
-            if (comboMultiplier >= 3) {
-                badge.className = 'font-display font-bold text-rose-300 px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 animate-pulse';
-            } else if (comboMultiplier === 2) {
-                badge.className = 'font-display font-bold text-amber-300 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40';
-            } else {
-                badge.className = 'font-display font-bold text-slate-300 px-2 py-0.5 rounded-full bg-slate-700/40 border border-slate-600/40';
-            }
 
-            // Do'kon tugmalari faolligini yangilash
-            const buttons = document.querySelectorAll('.shop-item[data-id]');
-            buttons.forEach(btn => {
-                const id = btn.getAttribute('data-id');
-                const item = SHOP_ITEMS.find(i => i.id === id);
-                if (!item) return;
-                const cost = getItemCost(item);
-                const canAfford = state.score >= cost;
-                btn.disabled = !canAfford;
-                if (canAfford) {
-                    btn.classList.add('affordable');
-                    btn.classList.remove('locked');
-                } else {
-                    btn.classList.remove('affordable');
-                    btn.classList.add('locked');
-                }
+            coreBtn.classList.remove('core-fire', 'core-god');
+            if (comboMultiplier >= 500) {
+                badge.className = 'font-display font-bold text-fuchsia-200 px-2.5 py-0.5 rounded-full bg-fuchsia-600/35 border border-fuchsia-400/70 animate-pulse shadow-lg shadow-fuchsia-500/40';
+                comboBar.className = 'h-full rounded-full bg-gradient-to-r from-fuchsia-500 via-pink-400 to-yellow-300 transition-all duration-75';
+                tierEl.textContent = comboMultiplier >= 1000 ? 'AFSONAVIY x1000!' : 'Kosmologik';
+                tierEl.className = 'font-semibold text-fuchsia-400';
+                coreBtn.classList.add('core-god');
+            } else if (comboMultiplier >= 100) {
+                badge.className = 'font-display font-bold text-orange-200 px-2.5 py-0.5 rounded-full bg-orange-600/35 border border-orange-400/70 animate-pulse';
+                comboBar.className = 'h-full rounded-full bg-gradient-to-r from-red-500 via-orange-400 to-yellow-300 transition-all duration-75';
+                tierEl.textContent = 'Olovli!';
+                tierEl.className = 'font-semibold text-orange-400';
+                coreBtn.classList.add('core-fire');
+            } else if (comboMultiplier >= 25) {
+                badge.className = 'font-display font-bold text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50';
+                comboBar.className = 'h-full rounded-full bg-gradient-to-r from-purple-500 via-amber-400 to-yellow-300 transition-all duration-75';
+                tierEl.textContent = 'Turbo';
+                tierEl.className = 'font-semibold text-amber-400';
+            } else if (comboMultiplier >= 5) {
+                badge.className = 'font-display font-bold text-cyan-300 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40';
+                comboBar.className = 'h-full rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 transition-all duration-75';
+                tierEl.textContent = 'Tezkor';
+                tierEl.className = 'font-semibold text-cyan-400';
+            } else {
+                badge.className = 'font-display font-bold text-slate-300 px-2.5 py-0.5 rounded-full bg-slate-700/40 border border-slate-600/40';
+                comboBar.className = 'h-full rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-amber-400 transition-all duration-75';
+                tierEl.textContent = 'Oddiy';
+                tierEl.className = 'font-semibold text-slate-400';
+            }
             });
         }
 
@@ -847,21 +938,36 @@
         function renderAchievements() {
             const grid = document.getElementById('achievements-grid');
             grid.innerHTML = '';
-            ACHIEVEMENTS.forEach(ach => {
+
+            const q = achSearchQuery.trim().toLowerCase();
+            const filtered = ACHIEVEMENTS.filter(ach => {
                 const unlocked = unlockedAchievements.has(ach.id);
-                const card = document.createElement('div');
-                card.className = `rounded-2xl p-2.5 border text-center transition ${
-                    unlocked 
-                        ? 'bg-cyan-950/35 border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.12)]' 
-                        : 'bg-slate-900/40 border-slate-800 opacity-50 grayscale'
-                }`;
-                card.innerHTML = `
-                    <div class="text-xl mb-1">${ach.icon}</div>
-                    <div class="text-[11px] font-bold text-slate-100 leading-tight">${ach.title}</div>
-                    <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">${ach.desc}</div>
-                `;
-                grid.appendChild(card);
+                if (achFilter === 'unlocked' && !unlocked) return false;
+                if (achFilter === 'locked' && unlocked) return false;
+                if (q && !(ach.title.toLowerCase().includes(q) || ach.desc.toLowerCase().includes(q))) return false;
+                return true;
             });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-6">Hech qanday yutuq topilmadi.</div>`;
+            } else {
+                filtered.forEach(ach => {
+                    const unlocked = unlockedAchievements.has(ach.id);
+                    const card = document.createElement('div');
+                    card.className = `rounded-2xl p-2.5 border text-center transition ${
+                        unlocked 
+                            ? 'bg-cyan-950/35 border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.12)]' 
+                            : 'bg-slate-900/40 border-slate-800 opacity-50 grayscale'
+                    }`;
+                    card.innerHTML = `
+                        <div class="text-xl mb-1">${ach.icon}</div>
+                        <div class="text-[11px] font-bold text-slate-100 leading-tight">${ach.title}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">${ach.desc}</div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
             document.getElementById('ach-count').textContent = `${unlockedAchievements.size} / ${ACHIEVEMENTS.length}`;
         }
 
@@ -900,7 +1006,7 @@
                 items: {}
             };
             unlockedAchievements = new Set();
-            comboEnergy = 0;
+            comboMeter = 0;
             comboMultiplier = 1;
             localStorage.removeItem(SAVE_KEY);
             renderShop();
@@ -917,12 +1023,43 @@
         // Tablarni almashtirish
         const tabClickBtn = document.getElementById('tab-click');
         const tabAutoBtn = document.getElementById('tab-auto');
+        const tabSpecialBtn = document.getElementById('tab-special');
 
-        tabClickBtn.addEventListener('click', () => {
-            activeTab = 'click';
-            tabClickBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow';
-            tabAutoBtn.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white';
+        function setActiveShopTab(tab) {
+            activeTab = tab;
+            const inactiveClass = 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-400 hover:text-white';
+            tabClickBtn.className = tab === 'click'
+                ? 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow'
+                : inactiveClass;
+            tabAutoBtn.className = tab === 'auto'
+                ? 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow'
+                : inactiveClass;
+            tabSpecialBtn.className = tab === 'special'
+                ? 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-gradient-to-r from-orange-600 to-rose-600 text-white shadow'
+                : inactiveClass;
             renderShop();
+        }
+
+        tabClickBtn.addEventListener('click', () => setActiveShopTab('click'));
+        tabAutoBtn.addEventListener('click', () => setActiveShopTab('auto'));
+        tabSpecialBtn.addEventListener('click', () => setActiveShopTab('special'));
+
+        // Yutuqlar filtri va qidiruv
+        document.querySelectorAll('.ach-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                achFilter = btn.getAttribute('data-ach-filter');
+                document.querySelectorAll('.ach-filter-btn').forEach(b => {
+                    b.className = b === btn
+                        ? 'ach-filter-btn py-1.5 px-2 rounded-lg bg-cyan-600 text-white transition'
+                        : 'ach-filter-btn py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition';
+                });
+                renderAchievements();
+            });
+        });
+
+        document.getElementById('ach-search').addEventListener('input', (e) => {
+            achSearchQuery = e.target.value;
+            renderAchievements();
         });
 
         tabAutoBtn.addEventListener('click', () => {
@@ -955,11 +1092,7 @@
         });
         document.getElementById('confirm-reset-btn').addEventListener('click', () => {
             resetGame();
-            resetModal.classList.add('hidden');
-            resetModal.classList.remove('flex');
-        });
-
-        // Har 100ms da avtomatik daromad va kombo pasayishi
+        // Har 100ms da avtomatik daromad, vaqt va kombo pasayishi
         setInterval(() => {
             const cps = getCPS();
             if (cps > 0) {
@@ -967,8 +1100,12 @@
                 state.score += gain;
                 state.totalEarned += gain;
             }
-            if (comboEnergy > 0) {
-                comboEnergy = Math.max(0, comboEnergy - 1.8);
+            state.playTimeSeconds = (state.playTimeSeconds || 0) + 0.1;
+
+            // Agar 700ms dan beri bosilmagan bo'lsa, kombo asta-sekin pasayadi
+            if (comboMeter > 0 && Date.now() - lastClickTime > 700) {
+                const decayBase = Math.max(1.2, comboMeter * 0.035);
+                comboMeter = Math.max(0, comboMeter - decayBase * getComboHoldFactor());
                 updateComboMultiplier();
             }
             updateUI();
