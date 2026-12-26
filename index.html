@@ -365,7 +365,7 @@
                             class="flex-1 bg-slate-900/80 border border-slate-700/60 rounded-xl px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70">
                     </div>
 
-                    <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
+                    <div id="achievements-grid" class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 gap-1.5 sm:gap-2.5 max-h-56 sm:max-h-80 overflow-y-auto pr-1">
                         <!-- JS orqali to'ldiriladi -->
                     </div>
                 </div>
@@ -1251,15 +1251,15 @@
                 filtered.forEach(ach => {
                     const unlocked = unlockedAchievements.has(ach.id);
                     const card = document.createElement('div');
-                    card.className = `rounded-2xl p-2.5 border text-center transition ${
+                    card.className = `rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 border text-center transition ${
                         unlocked 
                             ? 'bg-cyan-950/35 border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.12)]' 
                             : 'bg-slate-900/40 border-slate-800 opacity-50 grayscale'
                     }`;
                     card.innerHTML = `
-                        <div class="text-xl mb-1">${ach.icon}</div>
-                        <div class="text-[11px] font-bold text-slate-100 leading-tight">${ach.title}</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">${ach.desc}</div>
+                        <div class="text-base sm:text-xl mb-0.5 sm:mb-1">${ach.icon}</div>
+                        <div class="text-[10px] sm:text-[11px] font-bold text-slate-100 leading-tight truncate">${ach.title}</div>
+                        <div class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5 leading-tight line-clamp-2">${ach.desc}</div>
                     `;
                     grid.appendChild(card);
                 });
